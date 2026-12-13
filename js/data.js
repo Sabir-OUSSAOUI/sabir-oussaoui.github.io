@@ -355,6 +355,7 @@ window.SITE = {
   ],
 
   talks: [
+    { y: 2026, k: "poster", t: "Water Availability Controls How Long Irrigated and Forest Trees Resist Prolonged Drought in a Semiarid Basin", v: "AGU Annual Meeting 2026 (AGU26), Moscone Center, San Francisco, CA, USA, 7-11 December 2026 - poster H31O-1098" },
     { y: 2026, k: "oral", t: "How long do trees take to respond to drought? Insights from semiarid regions", v: "JpGU-AGU Joint Meeting 2026, Makuhari Messe, Chiba, Japan, 24-29 May 2026 - oral presentation" },
     { y: 2026, k: "coauth", t: "Système des prévisions opérationnelles des apports hydrologiques entrant dans les barrages : vers une complémentarité opérationnelle des systèmes de prévisions numériques et d'intelligence artificielle explicable", v: "RHQ26 - Congrès sur la recherche hydrologique au Québec, 11-12 June 2026" },
     { y: 2026, k: "coauth", t: "Quarter-century monitoring of soil salinization dynamics in semi-arid to arid landscapes using Earth observation and machine learning", v: "IEEE IGARSS 2026, Washington, D.C., USA, August 2026" },
