@@ -111,7 +111,8 @@ window.SITE = {
     { name: "Abdelghani BOUDHAR", photo: "boudhar", status: { en: "Professor", fr: "Professeur" }, inst: "FST - Université Cadi Ayyad, Morocco", email: "a.boudhar@uca.ac.ma" },
     { name: "El Mahdi EL KHALKI", photo: "el-khalki", status: { en: "Assistant Professor (HDR)", fr: "Professeur assistant habilité (HDR)" }, inst: "IWRI - UM6P, Morocco", email: "ElMahdi.ELKHALKI@um6p.ma" },
     { name: "Jamal-Eddine OUZEMOU", photo: "ouzemou", status: { en: "Assistant Professor", fr: "Professeur assistant" }, inst: "CRSA - UM6P, Morocco", email: "jamal-eddine.ouzemou@um6p.ma" },
-    { name: "Ismail KARAOUI", photo: "karaoui", status: { en: "Assistant Professor", fr: "Professeur assistant" }, inst: "FST Beni Mellal - USMS, Morocco", email: "i.karaoui@usms.ma" }
+    { name: "Ismail KARAOUI", photo: "karaoui", status: { en: "Assistant Professor", fr: "Professeur assistant" }, inst: "FST Beni Mellal - USMS, Morocco", email: "i.karaoui@usms.ma" },
+    { name: "Abderrazak EL HARTI", photo: "el-harti", status: { en: "Professor, Dean of the Polydisciplinary Faculty", fr: "Professeur, Doyen de la Faculté Polydisciplinaire" }, inst: "Polydisciplinary Faculty - USMS, Morocco", email: "a.elharti@usms.ma" }
   ],
   events: [
     { date: "2026-12", place: "Moscone Center, San Francisco, USA", role: { en: "Poster presenter", fr: "Présentation poster" },
