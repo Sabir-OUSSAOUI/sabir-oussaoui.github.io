@@ -113,7 +113,7 @@ window.SITE = {
     { name: "Jamal-Eddine OUZEMOU", photo: "ouzemou", status: { en: "Assistant Professor", fr: "Professeur assistant" }, inst: "CRSA - UM6P, Morocco", email: "jamal-eddine.ouzemou@um6p.ma" },
     { name: "Ismail KARAOUI", photo: "karaoui", status: { en: "Assistant Professor", fr: "Professeur assistant" }, inst: "FST Beni Mellal - USMS, Morocco", email: "i.karaoui@usms.ma" },
     { name: "Abderrazak EL HARTI", photo: "el-harti", status: { en: "Professor, Dean of the Polydisciplinary Faculty", fr: "Professeur, Doyen de la Faculté Polydisciplinaire" }, inst: "Polydisciplinary Faculty - USMS, Morocco", email: "a.elharti@usms.ma" },
-    { name: "El Mostafa BACHAOUI", photo: "bachaoui", status: { en: "Full Professor", fr: "Professeur de l'enseignement supérieur" }, inst: "USMS, Morocco", email: "m.bachaoui@um6p.ma" },
+    { name: "El Mostafa BACHAOUI", photo: "bachaoui", status: { en: "Full Professor", fr: "Professeur de l'enseignement supérieur" }, inst: "USMS, Morocco", email: "m.bachaoui@usms.ma" },
     { name: "Ismaguil Hanadé HOUMMA", photo: "houmma", status: { en: "Postdoctoral Researcher", fr: "Chercheur postdoctoral" }, inst: "UQTR, Canada", email: "Ismaguil.Hanade.Houmma@uqtr.ca" }
   ],
   events: [
