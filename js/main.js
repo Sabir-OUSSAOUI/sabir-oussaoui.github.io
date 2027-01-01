@@ -201,7 +201,7 @@
             <dt>${L.contrib}</dt><dd>${esc(p.contrib)}</dd>
             <dt>${L.out}</dt><dd><span class="status s-${p.status === "pub" || p.status === "accepted" ? "pub" : "rev"}">${esc(p.statusLabel || t.statuses[p.status])}</span> ${esc(p.out)}</dd>
           </dl>
-          ${p.link ? `<a class="btn ghost" style="align-self:flex-start;margin-top:8px" href="${p.link}" target="_blank" rel="noopener">DOI ↗</a>` : ""}
+          ${p.link ? `<a class="btn ghost" style="align-self:flex-start;margin-top:8px" href="${p.link}" target="_blank" rel="noopener">${esc(p.linkLabel || "DOI")} ↗</a>` : ""}
         </div>
       </article>`).join("");
     $$(".fig-btn").forEach((b) => b.addEventListener("click", () => { const p = S.projects[lang].find((x) => x.img === b.dataset.img); openImage([`projects/${p.img}`], `${p.title} - ${t.figCap[p.img] || ""}`); }));
