@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://sabiroussaoui.me/watershed/app/">
+<title>Global Watershed Platform</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230b3f78%27/%3E%3Cpath d=%27M16 27V19M16 19l-7-7V6M16 19l7-7V6%27 fill=%27none%27 stroke=%27%237cc8ff%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+  <header>
+    <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M16 29V19M16 19 8 11V4M16 19l8-8V5M8 11 3 8M24 11l5-3M16 24l-6-5" fill="none" stroke="#7cc8ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1><a href="../">Global Watershed Platform</a></h1>
+    <button id="langue" type="button"></button>
+  </header>
+  <section id="ee">
+    <h2>Google Earth Engine</h2>
+    <p id="ee_etat" role="status"></p>
+    <label id="ee_choix" hidden><span data-t="projet"></span><select id="ee_projets"></select></label>
+    <form id="ee_main" hidden><label><span data-t="projet_main"></span><input id="ee_id" placeholder="ee-monnom" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="second" data-t="utiliser"></button></form>
+    <div class="rang"><button type="button" id="ee_connecter" class="google"></button><button type="button" id="ee_changer" class="lien" data-t="changer" hidden></button><button type="button" id="ee_quitter" class="lien" data-t="quitter" hidden></button></div>
+    <p class="liens"><a href="../privacy/" data-t="prive"></a></p>
+    <p id="ee_erreur" role="alert" hidden></p>
+  </section>
+  <form id="demande">
+    <section>
+      <h2 data-t="exutoire"></h2>
+      <p class="aide" data-t="exutoire_aide"></p>
+      <div class="deux">
+        <label><span data-t="latitude"></span><input id="lat" inputmode="decimal" required></label>
+        <label><span data-t="longitude"></span><input id="lon" inputmode="decimal" required></label>
+      </div>
+      <label><span data-t="nom"></span><input id="nom" maxlength="80"></label>
+    </section>
+    <section>
+      <h2 data-t="zone"></h2>
+      <p class="aide" id="zone_aide"></p>
+      <button type="button" class="second" id="dessiner"></button>
+    </section>
+    <details>
+      <summary data-t="reglages"></summary>
+      <label><span data-t="source"></span><select id="source"></select></label>
+      <label><span data-t="resolution"></span><select id="resolution"><option value="" data-t="auto"></option><option value="30">30 m</option><option value="90">90 m</option></select></label>
+      <label><span data-t="seuil"></span><input id="seuil" inputmode="decimal" value="1"></label>
+      <label><span data-t="accroche"></span><input id="accroche" inputmode="numeric" value="500"></label>
+    </details>
+    <button id="lancer" type="submit" data-t="lancer"></button>
+    <div id="suivi" role="status" hidden><div class="jauge"><i></i></div><p></p></div>
+    <p id="erreur" role="alert" hidden></p>
+  </form>
+  <p class="liens pied"><a href="../privacy/" data-t="prive"></a> <a href="../terms/" data-t="conditions"></a> <a href="mailto:contact@igran.com">contact@igran.com</a></p>
+</aside>
+<main>
+  <div id="cadre"><div id="carte"></div>
+    <div id="couches" hidden><label><span data-t="couche"></span><select id="couche"></select></label><label><span data-t="opacite"></span><input id="opacite" type="range" min="0" max="100" value="80"></label><div id="legende"></div><button type="button" id="recentrer" class="petit" data-t="recentrer"></button></div>
+  </div>
+  <div id="resultats" hidden>
+    <div class="titre"><h2 id="r_nom"></h2><div class="actions"><a id="pdf" class="bouton" data-t="rapport"></a><a class="bouton clair" href="#telecharger" data-t="telecharger"></a></div></div>
+    <p id="note"></p>
+    <p id="alerte" class="alerte" hidden></p>
+    <dl id="cles"></dl>
+    <section id="telecharger"><div class="titre"><h3 data-t="telecharger"></h3><a id="zip" class="bouton clair" data-t="donnees"></a></div>
+      <div class="tables"><div><h4 data-t="rasters"></h4><ul id="d_rasters" class="liste"></ul></div><div><h4 data-t="vecteurs"></h4><ul id="d_vecteurs" class="liste"></ul><h4 data-t="tableaux"></h4><ul id="d_tableaux" class="liste"></ul></div></div>
+    </section>
+    <section><h3 data-t="t_reponse"></h3>
+      <p id="phrase" class="phrase" hidden></p><p id="p_detail" class="aide" hidden></p>
+      <div class="graphes" id="g_reponse"></div>
+      <label class="fichier"><input type="file" id="csv" accept=".csv,.txt,text/csv"><span data-t="csv"></span></label>
+      <p class="aide" id="csv_aide"></p><p id="csv_erreur" class="alerte" role="alert" hidden></p>
+      <h4 data-t="formules"></h4><table id="tc"></table><p class="aide" id="tc_note" data-t="tc_note" hidden></p>
+    </section>
+    <section><h3 data-t="graphes"></h3><div class="graphes" id="g_bassin"></div></section>
+    <section class="tables"><div><h3 data-t="caracteres"></h3><table id="caracteres"></table></div><div><h3 data-t="reseau"></h3><table id="ordres"></table></div></section>
+  </div>
+</main>
+<script src="leaflet.js"></script><script src="reglages.js"></script><script src="navigateur.js"></script><script src="app.js"></script>
+</body>
+</html>
